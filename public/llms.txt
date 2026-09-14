@@ -1,0 +1,32 @@
+# Aarogya Ojha
+
+> Full Stack Engineer & NLP Researcher based in Kathmandu, Nepal.
+
+## Summary
+Aarogya Ojha is a Full Stack Engineer working across TypeScript, PHP, and Python. He specializes in building production backend systems, REST APIs, full-stack web applications, and conducting Natural Language Processing (NLP) research on transformer models and domain shift.
+
+## Current Role
+- Organization: Conceptual Frame
+- Role: Associate Software Developer (Full Stack)
+- Location: Kathmandu, Nepal
+- Focus: Leading technical architecture, designing system architecture, developing RESTful APIs, and building client-facing web applications using PHP and Laravel.
+
+## Technical Stack & Expertise
+- Backend & APIs: NestJS, Node.js, PHP, Laravel, REST API design, Prisma ORM, Passport.js, Swagger / OpenAPI, ExpressJS, GraphQL
+- Frontend: Next.js, React, TypeScript, JavaScript, Angular, Tailwind CSS, Framer Motion
+- Auth & Security: JWT with Refresh Token Rotation, Cryptographic OTP, HttpOnly Cookies, Role-Based Access Control (RBAC), Forensic Audit Logging
+- Databases & Infrastructure: PostgreSQL, MongoDB, Redis, Elasticsearch, Docker, Docker Compose, GitHub Actions CI/CD, AWS, Linux
+- Machine Learning & NLP: Python, PyTorch, DistilBERT, Scikit-learn, Pandas, NumPy, TF-IDF, Sentiment Analysis, Cross-Domain Benchmarking, McNemar Significance Testing
+
+## Website Pages & Routes
+- About / Home: https://aarogyaojha.com.np/
+- Resume: https://aarogyaojha.com.np/resume
+- Portfolio & Case Studies: https://aarogyaojha.com.np/portfolio
+- Blog & Technical Writing: https://aarogyaojha.com.np/blog
+- Contact: https://aarogyaojha.com.np/contact
+
+## Online Profiles & Repositories
+- GitHub: https://github.com/aarogyaojha
+- LinkedIn: https://www.linkedin.com/in/aarogya-ojha/
+- Kaggle: https://www.kaggle.com/aarogyaojha
+- Blog (Hashnode): https://aarogyaojha.hashnode.dev
