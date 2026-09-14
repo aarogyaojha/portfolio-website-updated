@@ -1,38 +1,38 @@
-"use client";
-
-import { useState } from "react";
-import Sidebar from "@/components/Sidebar";
-import Navbar from "@/components/Navbar";
+import type { Metadata } from "next";
 import About from "@/components/About";
-import Portfolio from "@/components/Portfolio";
-import Blog from "@/components/Blog";
-import Contact from "@/components/Contact";
 
-export default function Home() {
-  const [activeTab, setActiveTab] = useState("About");
+export const metadata: Metadata = {
+  title: "About — Aarogya Ojha",
+  description:
+    "Full Stack Engineer based in Kathmandu working across TypeScript, PHP, and Python. NLP researcher. Building production systems and writing about both.",
+  alternates: {
+    canonical: "https://aarogyaojha.com.np",
+  },
+  openGraph: {
+    title: "Aarogya Ojha — Full Stack Engineer & NLP Researcher",
+    description:
+      "Full Stack Engineer based in Kathmandu working across TypeScript, PHP, and Python. NLP researcher. Building production systems and writing about both.",
+    url: "https://aarogyaojha.com.np",
+    siteName: "Aarogya Ojha",
+    images: [
+      {
+        url: "https://aarogyaojha.com.np/assets/images/my-avatar.jpg",
+        width: 800,
+        height: 800,
+        alt: "Aarogya Ojha",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aarogya Ojha — Full Stack Engineer & NLP Researcher",
+    description:
+      "Full Stack Engineer based in Kathmandu working across TypeScript, PHP, and Python. NLP researcher. Building production systems and writing about both.",
+    images: ["https://aarogyaojha.com.np/assets/images/my-avatar.jpg"],
+  },
+};
 
-  const renderContent = () => {
-    switch (activeTab) {
-      case "About":
-        return <About />;
-      case "Portfolio":
-        return <Portfolio />;
-      case "Blog":
-        return <Blog />;
-      case "Contact":
-        return <Contact />;
-      default:
-        return <About />;
-    }
-  };
-
-  return (
-    <main>
-      <Sidebar />
-      <div className="main-content">
-        <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
-        {renderContent()}
-      </div>
-    </main>
-  );
+export default function HomePage() {
+  return <About />;
 }
