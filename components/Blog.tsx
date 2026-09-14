@@ -138,7 +138,7 @@ const Blog = () => {
 
         <div style={{ marginTop: "30px", textAlign: "center" }}>
           <a
-            href="https://blog.aarogyaojha.com.np"
+            href="https://aarogyaojha.hashnode.dev"
             target="_blank"
             rel="noopener noreferrer"
             className="form-btn"

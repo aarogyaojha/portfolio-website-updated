@@ -113,7 +113,7 @@ const Sidebar = () => {
             <div className="contact-info">
               <p className="contact-title">Blog</p>
               <a
-                href="https://blog.aarogyaojha.com.np"
+                href="https://aarogyaojha.hashnode.dev"
                 className="contact-link"
                 target="_blank"
                 rel="noopener noreferrer"
