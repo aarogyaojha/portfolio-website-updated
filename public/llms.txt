@@ -1,32 +1,27 @@
 # Aarogya Ojha
 
-> Full Stack Engineer based in Kathmandu, Nepal (with secondary focus in NLP Research).
+> Full Stack Engineer based in Kathmandu, Nepal. This site contains his portfolio of web applications and case studies, technical resume, engineering blog, and contact information.
 
-## Summary
-Aarogya Ojha is a Full Stack Engineer working across TypeScript, PHP, and Python. He specializes in building production backend systems, REST APIs, and full-stack web applications, while actively conducting secondary research in Natural Language Processing (NLP) on transformer models and domain shift.
+Aarogya Ojha specializes in building production backend systems, scalable REST APIs, and modern full-stack web applications across TypeScript, PHP, and Python. Alongside core software engineering, he conducts research in Natural Language Processing (NLP) studying transformer models under domain shift.
 
-## Current Role
-- Organization: Conceptual Frame
-- Role: Associate Software Developer (Full Stack)
-- Location: Kathmandu, Nepal
-- Focus: Leading technical architecture, designing system architecture, developing RESTful APIs, and building client-facing web applications using PHP and Laravel.
+## Pages
 
-## Technical Stack & Expertise
-- Backend & APIs: NestJS, Node.js, PHP, Laravel, REST API design, Prisma ORM, Passport.js, Swagger / OpenAPI, ExpressJS, GraphQL
-- Frontend: Next.js, React, TypeScript, JavaScript, Angular, Tailwind CSS, Framer Motion
-- Auth & Security: JWT with Refresh Token Rotation, Cryptographic OTP, HttpOnly Cookies, Role-Based Access Control (RBAC), Forensic Audit Logging
-- Databases & Infrastructure: PostgreSQL, MongoDB, Redis, Elasticsearch, Docker, Docker Compose, GitHub Actions CI/CD, AWS, Linux
-- Machine Learning & NLP: Python, PyTorch, DistilBERT, Scikit-learn, Pandas, NumPy, TF-IDF, Sentiment Analysis, Cross-Domain Benchmarking, McNemar Significance Testing
+- [About / Home](https://aarogyaojha.com.np/): Overview of Aarogya Ojha's engineering background, core capabilities, and frequently asked questions.
+- [Resume](https://aarogyaojha.com.np/resume): Detailed work experience, education, engineering skills, and downloadable PDF resume.
+- [Portfolio](https://aarogyaojha.com.np/portfolio): Showcase of full-stack web applications, open-source libraries, case studies, and machine learning models.
+- [Blog](https://aarogyaojha.com.np/blog): Technical writing, deep dives on backend architecture, system design, and ML integration from Hashnode.
+- [Contact](https://aarogyaojha.com.np/contact): Contact form and direct communication channels for hiring, freelance, or consulting inquiries.
 
-## Website Pages & Routes
-- About / Home: https://aarogyaojha.com.np/
-- Resume: https://aarogyaojha.com.np/resume
-- Portfolio & Case Studies: https://aarogyaojha.com.np/portfolio
-- Blog & Technical Writing: https://aarogyaojha.com.np/blog
-- Contact: https://aarogyaojha.com.np/contact
+## Profiles
 
-## Online Profiles & Repositories
-- GitHub: https://github.com/aarogyaojha
-- LinkedIn: https://www.linkedin.com/in/aarogya-ojha/
-- Kaggle: https://www.kaggle.com/aarogyaojha
-- Blog (Hashnode): https://aarogyaojha.hashnode.dev
+- [GitHub](https://github.com/aarogyaojha): Source code repositories, open-source projects, and code contributions.
+- [LinkedIn](https://www.linkedin.com/in/aarogya-ojha/): Professional profile, career history, and professional network.
+- [Kaggle](https://www.kaggle.com/aarogyaojha): Data science datasets, machine learning notebooks, and NLP experiments.
+- [Hashnode Blog](https://aarogyaojha.hashnode.dev): Technical articles on full-stack architecture, API security, and machine learning.
+
+## Core Expertise
+
+- [Backend & APIs](https://aarogyaojha.com.np/resume): NestJS, Node.js, PHP, Laravel, REST APIs, Prisma ORM, PostgreSQL, Redis, and Swagger / OpenAPI.
+- [Frontend & UI](https://aarogyaojha.com.np/portfolio): Next.js 15, React, TypeScript, Tailwind CSS, Framer Motion, and Aero UI component library.
+- [Auth & Security](https://github.com/aarogyaojha/AuthProject): JWT with refresh token rotation, cryptographic OTP, HttpOnly cookies, RBAC, and forensic audit logging.
+- [Machine Learning & NLP](https://github.com/aarogyaojha/sentiment_analysis): Python, PyTorch, DistilBERT, Scikit-learn, TF-IDF, and cross-domain benchmarking.
