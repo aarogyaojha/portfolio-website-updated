@@ -1,9 +1,9 @@
 # Aarogya Ojha
 
-> Full Stack Engineer & NLP Researcher based in Kathmandu, Nepal.
+> Full Stack Engineer based in Kathmandu, Nepal (with secondary focus in NLP Research).
 
 ## Summary
-Aarogya Ojha is a Full Stack Engineer working across TypeScript, PHP, and Python. He specializes in building production backend systems, REST APIs, full-stack web applications, and conducting Natural Language Processing (NLP) research on transformer models and domain shift.
+Aarogya Ojha is a Full Stack Engineer working across TypeScript, PHP, and Python. He specializes in building production backend systems, REST APIs, and full-stack web applications, while actively conducting secondary research in Natural Language Processing (NLP) on transformer models and domain shift.
 
 ## Current Role
 - Organization: Conceptual Frame

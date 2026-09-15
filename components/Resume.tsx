@@ -76,7 +76,7 @@ const Resume = () => {
   return (
     <article className="resume active">
       <header>
-        <h2 className="h2 article-title">Resume</h2>
+        <h1 className="h2 article-title">Resume</h1>
       </header>
 
       <section className="timeline">
@@ -84,7 +84,7 @@ const Resume = () => {
           <div className="icon-box">
             <ion-icon name="book-outline"></ion-icon>
           </div>
-          <h3 className="h3">Education</h3>
+          <h2 className="h3">Education</h2>
         </div>
         <ol className="timeline-list">
           <motion.li
@@ -93,9 +93,9 @@ const Resume = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h4 className="h4 timeline-item-title">
+            <h3 className="h4 timeline-item-title">
               CMR Institute of Technology — B.E. Computer Science
-            </h4>
+            </h3>
             <span>2021 – 2025 | CGPA: 8.5 / 10</span>
             <p className="timeline-text">
               Relevant coursework: Machine Learning, Artificial Intelligence,
@@ -116,7 +116,7 @@ const Resume = () => {
           <div className="icon-box">
             <ion-icon name="briefcase-outline"></ion-icon>
           </div>
-          <h3 className="h3">Experience</h3>
+          <h2 className="h3">Experience</h2>
         </div>
         <ol className="timeline-list">
           <motion.li
@@ -126,12 +126,12 @@ const Resume = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-            <h4 className="h4 timeline-item-title">
+            <h3 className="h4 timeline-item-title">
               Associate Software Developer (Full Stack)
-            </h4>
-            <h5 className="timeline-item-subtitle">
+            </h3>
+            <p className="timeline-item-subtitle">
               Conceptual Frame · Kathmandu, Nepal
-            </h5>
+            </p>
             <span>April 2026 – Present</span>
             <p className="timeline-text">
               Building and maintaining client-facing web applications using PHP
@@ -147,10 +147,10 @@ const Resume = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            <h4 className="h4 timeline-item-title">
+            <h3 className="h4 timeline-item-title">
               Junior Full Stack Engineer
-            </h4>
-            <h5 className="timeline-item-subtitle">Ryyft · Kathmandu, Nepal</h5>
+            </h3>
+            <p className="timeline-item-subtitle">Ryyft · Kathmandu, Nepal</p>
             <span>November 2025 – April 2026</span>
             <p className="timeline-text">
               Designed and shipped production-grade RESTful APIs using NestJS,
@@ -167,12 +167,12 @@ const Resume = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            <h4 className="h4 timeline-item-title">
+            <h3 className="h4 timeline-item-title">
               Full Stack Developer Intern
-            </h4>
-            <h5 className="timeline-item-subtitle">
+            </h3>
+            <p className="timeline-item-subtitle">
               Abblor Tech · Bengaluru, India
-            </h5>
+            </p>
             <span>July 2024 – March 2025</span>
             <p className="timeline-text">
               Built data-centric admin tools using Angular and REST APIs.
@@ -185,7 +185,7 @@ const Resume = () => {
 
       <section className="skill">
         <div className="title-wrapper" style={{ marginBottom: "25px" }}>
-          <h3 className="h3 skills-title">Technical Skills</h3>
+          <h2 className="h3 skills-title">Technical Skills</h2>
         </div>
 
         <div
@@ -200,7 +200,7 @@ const Resume = () => {
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
             >
-              <h4
+              <h3
                 className="h4"
                 style={{
                   marginBottom: "12px",
@@ -208,7 +208,7 @@ const Resume = () => {
                 }}
               >
                 {category.title}
-              </h4>
+              </h3>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
                 {category.skills.map((skill, sIdx) => (
                   <motion.span

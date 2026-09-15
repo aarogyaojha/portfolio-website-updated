@@ -21,7 +21,7 @@ const Contact = () => {
   return (
     <article className="contact active">
       <header>
-        <h2 className="h2 article-title">Contact</h2>
+        <h1 className="h2 article-title">Contact</h1>
       </header>
 
       <section className="mapbox">
@@ -37,7 +37,7 @@ const Contact = () => {
       </section>
 
       <section className="contact-form">
-        <h3 className="h3 form-title">Contact Form</h3>
+        <h2 className="h3 form-title">Contact Form</h2>
 
         <form action="https://formspree.io/f/xnnvnnal" method="POST" className="form">
           <div className="input-wrapper">
