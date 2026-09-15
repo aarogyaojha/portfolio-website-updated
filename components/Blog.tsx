@@ -65,7 +65,7 @@ const Blog = () => {
   return (
     <article className="blog active">
       <header>
-        <h2 className="h2 article-title">Blog</h2>
+        <h1 className="h2 article-title">Blog</h1>
       </header>
 
       <section className="blog-posts">
@@ -101,11 +101,11 @@ const Blog = () => {
                 <time dateTime={post.publishedAt} style={{ fontSize: "13px", color: "var(--light-gray)", marginBottom: "10px", display: "block" }}>
                   {formatDate(post.publishedAt)}
                 </time>
-                <h3 className="h3 blog-item-title" style={{ fontSize: "18px", marginBottom: "10px", lineHeight: "1.3" }}>
+                <h2 className="h3 blog-item-title" style={{ fontSize: "18px", marginBottom: "10px", lineHeight: "1.3" }}>
                   <a href={post.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--white)", textDecoration: "none" }}>
                     {post.title}
                   </a>
-                </h3>
+                </h2>
                 <p className="blog-text" style={{ color: "var(--light-gray)", fontSize: "15px", lineHeight: "1.6", flex: 1, marginBottom: "20px", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                   {post.brief}
                 </p>

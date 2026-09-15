@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Blog — Aarogya Ojha",
@@ -143,7 +144,7 @@ export default async function BlogPage() {
   return (
     <article className="blog active">
       <header>
-        <h2 className="h2 article-title">Blog</h2>
+        <h1 className="h2 article-title">Blog</h1>
       </header>
 
       <section className="blog-posts">
@@ -158,10 +159,17 @@ export default async function BlogPage() {
                   aria-label={`Read article: ${post.title}`}
                 >
                   <figure className="blog-banner-box">
-                    <img
+                    <Image
                       src={post.coverImage || "/assets/images/blog-1.jpg"}
                       alt={post.title}
-                      loading="lazy"
+                      width={400}
+                      height={230}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                      }}
                     />
                   </figure>
 
@@ -174,7 +182,7 @@ export default async function BlogPage() {
                       </time>
                     </div>
 
-                    <h3 className="h3 blog-item-title">{post.title}</h3>
+                    <h2 className="h3 blog-item-title">{post.title}</h2>
 
                     <p className="blog-text">{post.description}</p>
                   </div>

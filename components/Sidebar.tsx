@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
+
+const MotionImage = motion.create(Image);
 
 const Sidebar = () => {
   const [isActive, setIsActive] = useState(false);
@@ -14,27 +17,29 @@ const Sidebar = () => {
     <aside className={`sidebar ${isActive ? "active" : ""}`} data-sidebar>
       <div className="sidebar-info">
         <figure className="avatar-box p-0 overflow-hidden">
-          <motion.img
+          <MotionImage
             src="/assets/images/my-avatar.jpg"
             alt="Aarogya Ojha"
-            width="80"
+            width={80}
+            height={80}
+            priority
             whileHover={{ scale: 1.1 }}
             transition={{ type: "spring", stiffness: 150, damping: 20 }}
             className="cursor-pointer"
+            style={{ width: "80px", height: "80px", objectFit: "cover" }}
           />
         </figure>
 
         <div className="info-content">
-          <h1 className="name" title="Aarogya Ojha">
+          <p className="name" title="Aarogya Ojha">
             Aarogya Ojha
-          </h1>
+          </p>
           <motion.p
             className="title cursor-default"
             whileHover={{ color: "var(--orange-yellow-crayola)", scale: 1.02 }}
             transition={{ duration: 0.2 }}
-            style={{ fontSize: "12px", padding: "5px 10px" }}
           >
-            Full Stack Engineer | Polyglot Dev<br></br>| NLP Researcher
+            Full Stack Engineer
           </motion.p>
         </div>
 
