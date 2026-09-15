@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-poppins",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aarogyaojha.com.np"),
   title: {
     template: "%s | Aarogya Ojha",
-    default: "Aarogya Ojha — Full Stack Engineer & NLP Researcher",
+    default: "Aarogya Ojha | Full Stack Engineer",
   },
   description:
-    "Full Stack Engineer based in Kathmandu working across TypeScript, PHP, and Python. NLP researcher. Building production systems and writing about both.",
+    "Full Stack Engineer based in Kathmandu working across TypeScript, PHP, and Python. Building production systems, scalable APIs, and exploring NLP research.",
 };
 
 const jsonLd = {
@@ -21,7 +29,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": "https://aarogyaojha.com.np/#website",
       "url": "https://aarogyaojha.com.np",
-      "name": "Aarogya Ojha — Full Stack Engineer & NLP Researcher",
+      "name": "Aarogya Ojha | Full Stack Engineer",
       "description":
         "Portfolio, case studies, and technical writing by Aarogya Ojha.",
     },
@@ -43,24 +51,25 @@ const jsonLd = {
         "addressCountry": "Nepal",
       },
       "knowsAbout": [
-        "Full Stack Development",
         "TypeScript",
-        "JavaScript",
-        "PHP",
-        "Python",
         "Next.js",
-        "React",
         "NestJS",
         "Laravel",
         "PostgreSQL",
-        "Prisma ORM",
         "Docker",
+        "Full Stack Development",
+        "React",
+        "JavaScript",
+        "PHP",
+        "Node.js",
+        "Prisma ORM",
+        "REST APIs",
+        "Authentication & Security",
+        "Python",
         "Machine Learning",
         "Natural Language Processing (NLP)",
         "PyTorch",
         "DistilBERT",
-        "REST APIs",
-        "Authentication & Security",
       ],
       "sameAs": [
         "https://www.linkedin.com/in/aarogya-ojha/",
@@ -78,18 +87,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={poppins.variable} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -105,7 +104,7 @@ export default function RootLayout({
           strategy="lazyOnload"
         />
       </head>
-      <body>
+      <body className={poppins.className}>
         <main>
           <Sidebar />
           <div className="main-content">
