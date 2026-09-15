@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import dynamic from "next/dynamic";
+
+const ProjectModal = dynamic(() => import("@/components/ProjectModal"), {
+  ssr: false,
+});
 
 const Portfolio = () => {
   const [filter, setFilter] = useState("All");
@@ -10,31 +16,30 @@ const Portfolio = () => {
 
   const categories = [
     "All",
-    "Research",
     "Case Studies",
     "Open Source",
+    "Research",
     "ML Models",
     "Mobile",
   ];
 
   const projects = [
     {
-      title: "Cross-Domain Sentiment Analysis",
-      category: "Research",
-      image: "/assets/images/sentiment-analyzer.png",
-      url: "https://github.com/aarogyaojha/sentiment_analysis",
-      badge: "NLPCC 2026 Submission",
+      title: "Real Estate Listing Engine",
+      category: "Case Studies",
+      image: "/assets/images/project-7.png",
+      url: "https://github.com/aarogyaojha/real-estate-listing",
       caseStudy: {
         problem:
-          "In-domain benchmark accuracy is the standard basis for choosing between ML models — but it's misleading when the deployment domain differs from the training domain. A model that wins on Twitter data may not win on product reviews or news.",
+          "Multi-role platforms (admin, agent, user) typically handle field visibility in the frontend — conditionally hiding sensitive fields in the UI. This doesn't actually protect data: a determined client can hit the raw API and inspect every field regardless of their role.",
         built:
-          "A rigorous cross-domain benchmark comparing TF-IDF + Logistic Regression against fine-tuned DistilBERT. Both models trained on 1.6M Twitter tweets (Sentiment140) and evaluated on Twitter (in-domain) and IMDB movie reviews (out-of-domain) without any retraining on the target domain. Statistical significance tested with McNemar's test.",
+          "A full-stack property search and management platform where field-level sanitization happens at the API layer in a NestJS interceptor, not in the frontend. Sensitive fields are stripped from the response before it leaves the server — no client-side filtering, no data leakage.",
         decisions: [
-          "DistilBERT outperforms TF-IDF+LR by 7.1 points in-domain (McNemar χ² = 1123.2, p < 0.001)",
-          "DistilBERT degrades 2.3× faster under domain shift — 12.3 accuracy points lost vs 5.4 for TF-IDF+LR",
-          "On IMDB, the gap disappears entirely — statistical parity (χ² = 1.526, p = 0.217)",
-          "Precision/recall asymmetry documented: DistilBERT over-triggers on positive words in negative review setups",
-          "Practical implication: the cheaper GPU-free TF-IDF pipeline is statistically indistinguishable from DistilBERT under domain shift",
+          "Role-based field stripping via NestJS interceptor — agents and users physically cannot receive admin-only fields",
+          "Refresh token rotation via HttpOnly cookies — no tokens in localStorage, immune to XSS",
+          "URL-encoded search state — active filters are bookmarkable and shareable",
+          "TanStack Query for optimistic UI — search results update immediately on filter change without waiting for the API",
+          "Full Swagger docs at /api-docs with seeded test data for immediate exploration",
         ],
       },
     },
@@ -57,49 +62,12 @@ const Portfolio = () => {
       },
     },
     {
-      title: "Real Estate Listing Engine",
-      category: "Case Studies",
-      image: "/assets/images/project-7.png",
-      url: "https://github.com/aarogyaojha/real-estate-listing",
-      caseStudy: {
-        problem:
-          "Multi-role platforms (admin, agent, user) typically handle field visibility in the frontend — conditionally hiding sensitive fields in the UI. This doesn't actually protect data: a determined client can hit the raw API and inspect every field regardless of their role.",
-        built:
-          "A full-stack property search and management platform where field-level sanitization happens at the API layer in a NestJS interceptor, not in the frontend. Sensitive fields are stripped from the response before it leaves the server — no client-side filtering, no data leakage.",
-        decisions: [
-          "Role-based field stripping via NestJS interceptor — agents and users physically cannot receive admin-only fields",
-          "Refresh token rotation via HttpOnly cookies — no tokens in localStorage, immune to XSS",
-          "URL-encoded search state — active filters are bookmarkable and shareable",
-          "TanStack Query for optimistic UI — search results update immediately on filter change without waiting for the API",
-          "Full Swagger docs at /api-docs with seeded test data for immediate exploration",
-        ],
-      },
-    },
-    {
-      title: "RateLane",
-      category: "Case Studies",
-      image: "/assets/images/project-7.png",
-      url: "https://github.com/aarogyaojha/ratelane",
+      title: "Aero UI",
+      category: "Open Source",
+      image: "/assets/images/aero-ui.png",
+      url: "https://github.com/aarogyaojha/component-library",
       description:
-        "Freight and logistics platform case study placeholder. Currently in development.",
-    },
-    {
-      title: "Aura",
-      category: "Case Studies",
-      image: "/assets/images/aura.png",
-      url: "https://github.com/aarogyaojha/Aura",
-      caseStudy: {
-        problem:
-          "Content moderation on social platforms is usually an afterthought — either manual review queues that don't scale, or a third-party service bolted onto the main backend with tight coupling that makes retraining or swapping models painful.",
-        built:
-          "A full-stack anonymous social platform where the ML content moderation classifier runs as an independent Docker service — isolated from the Node.js backend, independently deployable, and retrainable without touching the main application. The three services (React client, Express backend, Python classifier) are orchestrated with Docker Compose.",
-        decisions: [
-          "Separate classifier service — Python, Flask, and scikit-learn dependencies isolated from the Node.js runtime",
-          "Context-aware auth — login verification considers IP, location, and device metadata, not just credentials",
-          "GitHub Actions CI/CD — automated build and test pipeline on every push",
-          "Socket.io for real-time interactions — threaded discussions with hot/new/top/rising feed sorting",
-        ],
-      },
+        "Open-source React component library with Storybook 8, Vitest unit tests, Radix UI primitives, and a custom CLI for scaffolding components directly into any project. Built on Next.js 15, TypeScript, and Tailwind CSS v4.",
     },
     {
       title: "Cybership",
@@ -121,12 +89,50 @@ const Portfolio = () => {
       },
     },
     {
-      title: "Aero UI",
-      category: "Open Source",
-      image: "/assets/images/aero-ui.png",
-      url: "https://github.com/aarogyaojha/component-library",
+      title: "Aura",
+      category: "Case Studies",
+      image: "/assets/images/aura.png",
+      url: "https://github.com/aarogyaojha/Aura",
+      caseStudy: {
+        problem:
+          "Content moderation on social platforms is usually an afterthought — either manual review queues that don't scale, or a third-party service bolted onto the main backend with tight coupling that makes retraining or swapping models painful.",
+        built:
+          "A full-stack anonymous social platform where the ML content moderation classifier runs as an independent Docker service — isolated from the Node.js backend, independently deployable, and retrainable without touching the main application. The three services (React client, Express backend, Python classifier) are orchestrated with Docker Compose.",
+        decisions: [
+          "Separate classifier service — Python, Flask, and scikit-learn dependencies isolated from the Node.js runtime",
+          "Context-aware auth — login verification considers IP, location, and device metadata, not just credentials",
+          "GitHub Actions CI/CD — automated build and test pipeline on every push",
+          "Socket.io for real-time interactions — threaded discussions with hot/new/top/rising feed sorting",
+        ],
+      },
+    },
+    {
+      title: "RateLane",
+      category: "Case Studies",
+      image: "/assets/images/project-7.png",
+      url: "https://github.com/aarogyaojha/ratelane",
       description:
-        "Open-source React component library with Storybook 8, Vitest unit tests, Radix UI primitives, and a custom CLI for scaffolding components directly into any project. Built on Next.js 15, TypeScript, and Tailwind CSS v4.",
+        "Freight and logistics platform case study placeholder. Currently in development.",
+    },
+    {
+      title: "Cross-Domain Sentiment Analysis",
+      category: "Research",
+      image: "/assets/images/sentiment-analyzer.png",
+      url: "https://github.com/aarogyaojha/sentiment_analysis",
+      badge: "NLPCC 2026 Submission",
+      caseStudy: {
+        problem:
+          "In-domain benchmark accuracy is the standard basis for choosing between ML models — but it's misleading when the deployment domain differs from the training domain. A model that wins on Twitter data may not win on product reviews or news.",
+        built:
+          "A rigorous cross-domain benchmark comparing TF-IDF + Logistic Regression against fine-tuned DistilBERT. Both models trained on 1.6M Twitter tweets (Sentiment140) and evaluated on Twitter (in-domain) and IMDB movie reviews (out-of-domain) without any retraining on the target domain. Statistical significance tested with McNemar's test.",
+        decisions: [
+          "DistilBERT outperforms TF-IDF+LR by 7.1 points in-domain (McNemar χ² = 1123.2, p < 0.001)",
+          "DistilBERT degrades 2.3× faster under domain shift — 12.3 accuracy points lost vs 5.4 for TF-IDF+LR",
+          "On IMDB, the gap disappears entirely — statistical parity (χ² = 1.526, p = 0.217)",
+          "Precision/recall asymmetry documented: DistilBERT over-triggers on positive words in negative review setups",
+          "Practical implication: the cheaper GPU-free TF-IDF pipeline is statistically indistinguishable from DistilBERT under domain shift",
+        ],
+      },
     },
     {
       title: "X Sentiment Analyzer",
@@ -211,7 +217,7 @@ const Portfolio = () => {
   return (
     <article className="portfolio active">
       <header>
-        <h2 className="h2 article-title">Portfolio</h2>
+        <h1 className="h2 article-title">Portfolio</h1>
       </header>
 
       <section className="projects">
@@ -364,15 +370,22 @@ const Portfolio = () => {
                         name={isML ? "sparkles-outline" : "eye-outline"}
                       ></ion-icon>
                     </div>
-                    <img
+                    <Image
                       src={project.image}
                       alt={project.title}
-                      loading="lazy"
+                      width={400}
+                      height={250}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      style={{
+                        width: "100%",
+                        height: "auto",
+                        objectFit: "cover",
+                      }}
                     />
                   </figure>
-                  <h3 className="project-title" style={{ margin: "0 0 5px 0" }}>
+                  <h2 className="project-title" style={{ margin: "0 0 5px 0" }}>
                     {project.title}
-                  </h3>
+                  </h2>
                   <p
                     className="project-category"
                     style={{ margin: 0, color: isML ? "#a855f7" : "" }}
@@ -389,227 +402,10 @@ const Portfolio = () => {
       {/* Project Detail Modal */}
       <AnimatePresence>
         {selectedProject && (
-          <div
-            className="modal-container active"
-            style={{ pointerEvents: "all", visibility: "visible" }}
-          >
-            <motion.div
-              className="overlay active"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.8 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedProject(null)}
-            ></motion.div>
-
-            <motion.section
-              className="testimonials-modal active"
-              initial={{ opacity: 0, scale: 0.8, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: 20 }}
-              style={{
-                maxWidth: "640px",
-                width: "90%",
-                maxHeight: "90vh",
-                overflowY: "auto",
-                display: "block",
-                zIndex: 30,
-              }}
-            >
-              <button
-                className="modal-close-btn"
-                onClick={() => setSelectedProject(null)}
-              >
-                <ion-icon name="close-outline"></ion-icon>
-              </button>
-
-              <div
-                className="modal-content"
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "20px",
-                }}
-              >
-                <figure
-                  style={{
-                    borderRadius: "12px",
-                    overflow: "hidden",
-                    width: "100%",
-                    aspectRatio: "16/9",
-                  }}
-                >
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                </figure>
-
-                <div>
-                  <h3 className="h3 modal-title">{selectedProject.title}</h3>
-                  <p
-                    className="contact-title"
-                    style={{
-                      color: "var(--orange-yellow-crayola)",
-                      marginBottom: "20px",
-                      textTransform: "uppercase",
-                      fontSize: "11px",
-                      fontWeight: "600",
-                    }}
-                  >
-                    {selectedProject.category}
-                  </p>
-
-                  {/* Case study layout */}
-                  {selectedProject.caseStudy ? (
-                    <div
-                      style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "20px",
-                      }}
-                    >
-                      <div>
-                        <p
-                          style={{
-                            fontSize: "10px",
-                            fontWeight: "700",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.1em",
-                            color: "var(--orange-yellow-crayola)",
-                            marginBottom: "8px",
-                          }}
-                        >
-                          The problem
-                        </p>
-                        <p
-                          style={{
-                            color: "var(--light-gray)",
-                            lineHeight: "1.7",
-                            fontSize: "14px",
-                          }}
-                        >
-                          {selectedProject.caseStudy.problem}
-                        </p>
-                      </div>
-
-                      <div>
-                        <p
-                          style={{
-                            fontSize: "10px",
-                            fontWeight: "700",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.1em",
-                            color: "var(--orange-yellow-crayola)",
-                            marginBottom: "8px",
-                          }}
-                        >
-                          What I built
-                        </p>
-                        <p
-                          style={{
-                            color: "var(--light-gray)",
-                            lineHeight: "1.7",
-                            fontSize: "14px",
-                          }}
-                        >
-                          {selectedProject.caseStudy.built}
-                        </p>
-                      </div>
-
-                      <div>
-                        <p
-                          style={{
-                            fontSize: "10px",
-                            fontWeight: "700",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.1em",
-                            color: "var(--orange-yellow-crayola)",
-                            marginBottom: "10px",
-                          }}
-                        >
-                          Key decisions
-                        </p>
-                        <ul
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: "8px",
-                            listStyle: "none",
-                            padding: 0,
-                          }}
-                        >
-                          {selectedProject.caseStudy.decisions.map(
-                            (d: string, i: number) => (
-                              <li
-                                key={i}
-                                style={{
-                                  display: "flex",
-                                  gap: "10px",
-                                  alignItems: "flex-start",
-                                  color: "var(--light-gray)",
-                                  fontSize: "14px",
-                                  lineHeight: "1.6",
-                                }}
-                              >
-                                <span
-                                  style={{
-                                    width: "5px",
-                                    height: "5px",
-                                    borderRadius: "50%",
-                                    background: "var(--orange-yellow-crayola)",
-                                    flexShrink: 0,
-                                    marginTop: "8px",
-                                  }}
-                                ></span>
-                                {d}
-                              </li>
-                            ),
-                          )}
-                        </ul>
-                      </div>
-                    </div>
-                  ) : (
-                    /* Regular description for non-case-study projects */
-                    <p
-                      style={{
-                        color: "var(--light-gray)",
-                        lineHeight: "1.6",
-                        fontSize: "15px",
-                      }}
-                    >
-                      {selectedProject.description}
-                    </p>
-                  )}
-                </div>
-
-                {selectedProject.url !== "#" && (
-                  <div style={{ marginTop: "6px" }}>
-                    <a
-                      href={selectedProject.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="form-btn"
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "10px",
-                        padding: "12px 24px",
-                        width: "max-content",
-                      }}
-                    >
-                      <ion-icon name="logo-github"></ion-icon>
-                      <span>View on GitHub</span>
-                    </a>
-                  </div>
-                )}
-              </div>
-            </motion.section>
-          </div>
+          <ProjectModal
+            selectedProject={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
         )}
       </AnimatePresence>
     </article>

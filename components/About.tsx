@@ -1,6 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import dynamic from "next/dynamic";
+
+const FAQ = dynamic(() => import("@/components/FAQ"), {
+  loading: () => <div style={{ minHeight: "100px" }} />,
+});
 
 const About = () => {
   const services = [
@@ -33,19 +38,44 @@ const About = () => {
   return (
     <article className="about active">
       <header>
-        <h2 className="h2 article-title">About me</h2>
+        <h1 className="h2 article-title">Aarogya Ojha — Full Stack Engineer</h1>
       </header>
 
       <section className="about-text">
         <p>
-          I'm Aarogya — a Full Stack Engineer based in Kathmandu 
-          who works across TypeScript, PHP, and Python depending 
-          on what the problem needs.
+          I&apos;m Aarogya — a Full Stack Engineer based in Kathmandu who works
+          across TypeScript, PHP, and Python to design, architect, and ship
+          end-to-end production software.
         </p>
 
         <p>
-          I build production backend systems by day and do NLP 
-          research on the side. This is where I write about both.
+          My core focus is building robust backend architectures, scalable REST APIs,
+          and responsive full-stack web applications.
+        </p>
+
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            background: "var(--onyx)",
+            border: "1px solid var(--jet)",
+            borderRadius: "20px",
+            padding: "4px 12px",
+            fontSize: "12px",
+            color: "var(--orange-yellow-crayola)",
+            marginTop: "4px",
+            marginBottom: "12px",
+          }}
+        >
+          <ion-icon name="flask-outline"></ion-icon>
+          <span>Secondary Focus: NLP &amp; ML Research</span>
+        </div>
+
+        <p>
+          Alongside full-stack engineering, I actively conduct NLP research on
+          transformer model behavior under domain shift and integrate machine
+          learning models into production workflows.
         </p>
 
         <div style={{ marginTop: "20px" }}>
@@ -70,7 +100,7 @@ const About = () => {
       </section>
 
       <section className="service">
-        <h3 className="h3 service-title">What I can build for you</h3>
+        <h2 className="h3 service-title">What I can build for you</h2>
         <ul className="service-list">
           {services.map((service, index) => (
             <motion.li
@@ -93,13 +123,15 @@ const About = () => {
                 ></ion-icon>
               </div>
               <div className="service-content-box">
-                <h4 className="h4 service-item-title">{service.title}</h4>
+                <h3 className="h4 service-item-title">{service.title}</h3>
                 <p className="service-item-text">{service.description}</p>
               </div>
             </motion.li>
           ))}
         </ul>
       </section>
+
+      <FAQ />
     </article>
   );
 };
