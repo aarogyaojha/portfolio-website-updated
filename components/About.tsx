@@ -38,7 +38,7 @@ const About = () => {
   return (
     <article className="about active">
       <header>
-        <h1 className="h2 article-title">Aarogya Ojha — Full Stack Engineer</h1>
+        <h1 className="h2 article-title">About Me</h1>
       </header>
 
       <section className="about-text">
