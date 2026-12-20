@@ -302,27 +302,54 @@ export default function MayaClient({
     setHasPhoto(true);
   };
 
+  const loadSavedPhoto = async (isCancelled?: () => boolean) => {
+    try {
+      const res = await fetch(`/api/maya-photo?t=${Date.now()}`, {
+        cache: "no-store",
+      });
+      if (!res.ok || isCancelled?.()) return;
+      const blob = await res.blob();
+      if (isCancelled?.()) return;
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        if (!isCancelled?.()) layout(img);
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    } finally {
+      if (!isCancelled?.()) setLoading(false);
+    }
+  };
+
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      try {
-        const res = await fetch("/api/maya-photo", { cache: "no-store" });
-        if (!res.ok || cancelled) return;
-        const blob = await res.blob();
-        if (cancelled) return;
-        const url = URL.createObjectURL(blob);
-        const img = new Image();
-        img.onload = () => {
-          if (!cancelled) layout(img);
-          URL.revokeObjectURL(url);
-        };
-        img.src = url;
-      } finally {
-        if (!cancelled) setLoading(false);
+    const isCancelled = () => cancelled;
+    loadSavedPhoto(isCancelled);
+
+    let channel: BroadcastChannel | null = null;
+    try {
+      channel = new BroadcastChannel("maya-photo");
+      channel.onmessage = (event) => {
+        if (event.data === "updated") {
+          loadSavedPhoto(isCancelled);
+        }
+      };
+    } catch {
+      // BroadcastChannel not supported
+    }
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        loadSavedPhoto(isCancelled);
       }
-    })();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
     return () => {
       cancelled = true;
+      channel?.close();
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, []);
 
@@ -345,19 +372,21 @@ export default function MayaClient({
         method: "POST",
         body: formData,
       });
-      setSaveStatus(res.ok ? "Saved" : "Save failed");
+      if (res.ok) {
+        setSaveStatus("Saved");
+        try {
+          const channel = new BroadcastChannel("maya-photo");
+          channel.postMessage("updated");
+          channel.close();
+        } catch {
+          // BroadcastChannel not supported
+        }
+      } else {
+        setSaveStatus("Save failed");
+      }
     } catch {
       setSaveStatus("Save failed");
     }
-  };
-
-  const handleSave = () => {
-    const cv = canvasRef.current;
-    if (!cv) return;
-    const a = document.createElement("a");
-    a.download = "love-letter-portrait.png";
-    a.href = cv.toDataURL();
-    a.click();
   };
 
   const tip = tipPhrase >= 0 ? WORDS[tipPhrase] : null;
@@ -376,18 +405,18 @@ export default function MayaClient({
         zIndex: 9999,
       }}
     >
-      <div
-        style={{
-          position: "fixed",
-          left: "12px",
-          top: "12px",
-          display: "flex",
-          gap: "8px",
-          alignItems: "center",
-          zIndex: 2,
-        }}
-      >
-        {allowUpload && (
+      {allowUpload && (
+        <div
+          style={{
+            position: "fixed",
+            left: "12px",
+            top: "12px",
+            display: "flex",
+            gap: "8px",
+            alignItems: "center",
+            zIndex: 2,
+          }}
+        >
           <label
             style={{
               background: "#24121d",
@@ -407,26 +436,11 @@ export default function MayaClient({
               onChange={handleFileChange}
             />
           </label>
-        )}
-        <button
-          type="button"
-          onClick={handleSave}
-          style={{
-            background: "#24121d",
-            color: "#ffd6ea",
-            border: "1px solid #6b3657",
-            borderRadius: "8px",
-            padding: "7px 12px",
-            fontSize: "13px",
-            cursor: "pointer",
-          }}
-        >
-          Save PNG
-        </button>
-        {allowUpload && saveStatus && (
-          <span style={{ fontSize: "12px", opacity: 0.75 }}>{saveStatus}</span>
-        )}
-      </div>
+          {saveStatus && (
+            <span style={{ fontSize: "12px", opacity: 0.75 }}>{saveStatus}</span>
+          )}
+        </div>
+      )}
 
       {!hasPhoto && !loading && (
         <div
@@ -502,18 +516,6 @@ export default function MayaClient({
             </div>
           </>
         )}
-      </div>
-
-      <div
-        style={{
-          position: "fixed",
-          right: "12px",
-          bottom: "10px",
-          fontSize: "12px",
-          opacity: 0.55,
-        }}
-      >
-        made by @arpita_techai
       </div>
     </div>
   );
