@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { loadLocalPhoto, saveLocalPhoto } from "./photoStore";
 
 interface Phrase {
   text: string;
@@ -304,12 +305,20 @@ export default function MayaClient({
 
   const loadSavedPhoto = async (isCancelled?: () => boolean) => {
     try {
-      const res = await fetch(`/api/maya-photo?t=${Date.now()}`, {
-        cache: "no-store",
-      });
-      if (!res.ok || isCancelled?.()) return;
-      const blob = await res.blob();
-      if (isCancelled?.()) return;
+      let blob: Blob | null = null;
+      try {
+        blob = await loadLocalPhoto();
+      } catch {
+        // IndexedDB unavailable
+      }
+      if (!blob) {
+        const res = await fetch("/maya/portrait.jpeg", {
+          cache: "no-store",
+        });
+        if (!res.ok || isCancelled?.()) return;
+        blob = await res.blob();
+      }
+      if (!blob || isCancelled?.()) return;
       const url = URL.createObjectURL(blob);
       const img = new Image();
       img.onload = () => {
@@ -366,23 +375,14 @@ export default function MayaClient({
 
     setSaveStatus("Saving...");
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      const res = await fetch("/api/maya-photo", {
-        method: "POST",
-        body: formData,
-      });
-      if (res.ok) {
-        setSaveStatus("Saved");
-        try {
-          const channel = new BroadcastChannel("maya-photo");
-          channel.postMessage("updated");
-          channel.close();
-        } catch {
-          // BroadcastChannel not supported
-        }
-      } else {
-        setSaveStatus("Save failed");
+      await saveLocalPhoto(file);
+      setSaveStatus("Saved");
+      try {
+        const channel = new BroadcastChannel("maya-photo");
+        channel.postMessage("updated");
+        channel.close();
+      } catch {
+        // BroadcastChannel not supported
       }
     } catch {
       setSaveStatus("Save failed");
