@@ -8,13 +8,15 @@ interface Phrase {
   lang: string; // language name in English
   langNe: string; // language name in Nepali
   roman?: string; // pronunciation for non-Latin scripts
+  weight?: number; // relative sampling weight (defaults to 1)
 }
 
 const EN_MEANING = "I love you";
 const NE_MEANING = "म तिमीलाई माया गर्छु";
 
 const WORDS: Phrase[] = [
-  { text: "I love you", lang: "English", langNe: "अंग्रेजी" },
+  { text: "I love you", lang: "English", langNe: "अंग्रेजी", weight: 6 },
+  { text: "म तिमीलाई माया गर्छु", lang: "Nepali", langNe: "नेपाली", roman: "ma timilai maya garchu", weight: 6 },
   { text: "मैं तुमसे प्यार करती हूँ", lang: "Hindi", langNe: "हिन्दी", roman: "main tumse pyaar karti hoon" },
   { text: "আমি তোমাকে ভালোবাসি", lang: "Bengali", langNe: "बंगाली", roman: "ami tomake bhalobashi" },
   { text: "Je t'aime", lang: "French", langNe: "फ्रेन्च" },
@@ -27,6 +29,17 @@ const WORDS: Phrase[] = [
   { text: "Eu te amo", lang: "Portuguese", langNe: "पोर्तुगाली" },
   { text: "Я тебя люблю", lang: "Russian", langNe: "रुसी", roman: "ya tebya lyublyu" },
 ];
+
+const TOTAL_WEIGHT = WORDS.reduce((sum, w) => sum + (w.weight ?? 1), 0);
+
+function pickPhraseIndex(): number {
+  let r = Math.random() * TOTAL_WEIGHT;
+  for (let i = 0; i < WORDS.length; i++) {
+    r -= WORDS[i].weight ?? 1;
+    if (r <= 0) return i;
+  }
+  return 0;
+}
 
 const FONT_PX = 6; // text size: smaller = more detail (and slower)
 const LINE = 7; // distance between rows
@@ -249,7 +262,7 @@ export default function MayaClient({
     for (let y = LINE / 2; y < H; y += LINE) {
       let x = 0;
       while (x < W) {
-        const phraseIdx = Math.floor(Math.random() * WORDS.length);
+        const phraseIdx = pickPhraseIndex();
         const pid = pidCounter++;
         const phrase = WORDS[phraseIdx].text + "  ";
         for (const { segment } of seg.segment(phrase)) {
