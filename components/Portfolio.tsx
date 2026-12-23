@@ -171,30 +171,6 @@ const Portfolio = () => {
       description:
         "Cross-platform AI chatbot built with Flutter. Runs on Android, iOS, Web, and Desktop — a production-ready template for intelligent conversational agents.",
     },
-    {
-      title: "Todoey",
-      category: "Mobile",
-      image: "/assets/images/todoey.png",
-      url: "https://github.com/aarogyaojha/todoey",
-      description:
-        "Flutter to-do app with Provider state management, task management with long-press deletion, dynamic task counting, and clean Material Design interface.",
-    },
-    {
-      title: "BMI Calculator",
-      category: "Mobile",
-      image: "/assets/images/bmi-calc.png",
-      url: "https://github.com/aarogyaojha/bmi_calculator_flutter",
-      description:
-        "Flutter health tool with custom sliders, gender selection cards, and real-time BMI calculation with health interpretation.",
-    },
-    {
-      title: "Quizzler",
-      category: "Mobile",
-      image: "/assets/images/quizzler.png",
-      url: "https://github.com/aarogyaojha/quizzler_flutter",
-      description:
-        "Flutter trivia app with true/false questions, instant visual feedback, progress tracking, and completion dialogs.",
-    },
   ];
 
   const filteredProjects = projects.filter(
