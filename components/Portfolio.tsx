@@ -25,6 +25,22 @@ const Portfolio = () => {
 
   const projects = [
     {
+      title: "Chowk",
+      category: "Case Studies",
+      image: "/assets/images/project-2.png",
+      url: "https://github.com/aarogyaojha/Chowk",
+      description:
+        "Multi-tenant website builder for local businesses with English and Nepali support. Superadmins create shops from templates; shop admins manage catalogs and job tracking. JWT with rotating refresh cookies, RBAC, encrypted third-party API keys.",
+    },
+    {
+      title: "TrackIt",
+      category: "Case Studies",
+      image: "/assets/images/project-4.png",
+      url: "https://github.com/aarogyaojha/TrackIt",
+      description:
+        "Multi-tenant ticketing and public status-tracking SaaS for service businesses with per-organization data isolation, subscription plan limits, QR-based customer tracking and rate limiting.",
+    },
+    {
       title: "Real Estate Listing Engine",
       category: "Case Studies",
       image: "/assets/images/project-7.png",
@@ -70,25 +86,6 @@ const Portfolio = () => {
         "Open-source React component library with Storybook 8, Vitest unit tests, Radix UI primitives, and a custom CLI for scaffolding components directly into any project. Built on Next.js 15, TypeScript, and Tailwind CSS v4.",
     },
     {
-      title: "Cybership",
-      category: "Case Studies",
-      image: "/assets/images/aura.png",
-      url: "https://github.com/aarogyaojha/cybership",
-      caseStudy: {
-        problem:
-          "Shipping integrations almost always end up as a pile of if-carrier === 'UPS' branches. Adding FedEx means opening files that handle UPS — a recipe for regressions. Each new carrier increases the blast radius of every change.",
-        built:
-          "A shipping carrier integration service built around a capability-based engine. Each carrier is a self-contained plugin that declares what operations it supports. The core routing layer reads capabilities and dispatches accordingly — adding FedEx or USPS requires implementing one interface and registering it, with zero changes to existing carrier code.",
-        decisions: [
-          "Capability map per carrier — the core never checks carrier identity, only whether it supports the requested operation",
-          "OAuth 2.0 token lifecycle management — acquire, store, refresh handled transparently in the background",
-          "Strict input validation — class-validator on backend, zod on frontend; invalid payloads rejected before hitting carrier networks",
-          "Typed CarrierError responses — machine-readable error codes with consistent HTTP status mapping",
-          "Integration tests using stubbed carrier payloads — no live API calls required in CI",
-        ],
-      },
-    },
-    {
       title: "Aura",
       category: "Case Studies",
       image: "/assets/images/aura.png",
@@ -107,19 +104,11 @@ const Portfolio = () => {
       },
     },
     {
-      title: "RateLane",
-      category: "Case Studies",
-      image: "/assets/images/project-7.png",
-      url: "https://github.com/aarogyaojha/ratelane",
-      description:
-        "Freight and logistics platform case study placeholder. Currently in development.",
-    },
-    {
       title: "Cross-Domain Sentiment Analysis",
       category: "Research",
       image: "/assets/images/sentiment-analyzer.png",
       url: "https://github.com/aarogyaojha/sentiment_analysis",
-      badge: "NLPCC 2026 Submission",
+      badge: "Research project",
       caseStudy: {
         problem:
           "In-domain benchmark accuracy is the standard basis for choosing between ML models — but it's misleading when the deployment domain differs from the training domain. A model that wins on Twitter data may not win on product reviews or news.",

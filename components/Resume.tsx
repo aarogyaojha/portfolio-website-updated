@@ -105,7 +105,8 @@ const Resume = () => {
             <p className="timeline-text" style={{ marginTop: "10px" }}>
               Secretary, Rise Technical Club — organized AI/ML workshops,
               mentored 20+ junior members. Hackathon finalist, Shristi 2024
-              (Bengaluru) — awarded ₹50,000 for ML-powered solution.
+              (Bengaluru), received Rs. 50,000 in mentorship funding for an
+              ML-powered solution.
             </p>
           </motion.li>
         </ol>
@@ -127,7 +128,7 @@ const Resume = () => {
             transition={{ delay: 0.1 }}
           >
             <h3 className="h4 timeline-item-title">
-              Associate Software Developer (Full Stack)
+              Associate Software Engineer
             </h3>
             <p className="timeline-item-subtitle">
               Conceptual Frame · Kathmandu, Nepal
@@ -173,7 +174,7 @@ const Resume = () => {
             <p className="timeline-item-subtitle">
               Abblor Tech · Bengaluru, India
             </p>
-            <span>July 2024 – March 2025</span>
+            <span>July 2024 to February 2025</span>
             <p className="timeline-text">
               Built data-centric admin tools using Angular and REST APIs.
               Developed modular backend integrations that improved system
@@ -254,7 +255,7 @@ const Resume = () => {
           whileTap={{ scale: 0.95 }}
         >
           <a
-            href="/assets/resumes/Full_Stack_Engineer.pdf"
+            href="/assets/resumes/resume.pdf"
             download
             className="form-btn"
           >

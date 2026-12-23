@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import About from "@/components/About";
 
 export const metadata: Metadata = {
-  title: "About — Aarogya Ojha",
+  title: "About",
   description:
     "Full Stack Engineer based in Kathmandu working across TypeScript, PHP, and Python. Building production systems, scalable APIs, and exploring NLP research.",
   alternates: {
@@ -50,7 +50,7 @@ const faqJsonLd = {
       "name": "Is Aarogya Ojha available for hire?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Aarogya is currently working as a Full Stack Engineer at Conceptual Frame, and he is open to exploring full-time engineering opportunities as well as select freelance or consulting projects.",
+        "text": "Aarogya is currently working as an Associate Software Engineer at Conceptual Frame, and he is open to exploring full-time engineering opportunities as well as select freelance or consulting projects.",
       },
     },
     {

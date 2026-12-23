@@ -17,7 +17,7 @@ export const faqData = [
   {
     question: "Is Aarogya Ojha available for hire?",
     answer:
-      "Aarogya is currently working as a Full Stack Engineer at Conceptual Frame, and he is open to exploring full-time engineering opportunities as well as select freelance or consulting projects.",
+      "Aarogya is currently working as an Associate Software Engineer at Conceptual Frame, and he is open to exploring full-time engineering opportunities as well as select freelance or consulting projects.",
   },
   {
     question: "Where is Aarogya Ojha based?",
